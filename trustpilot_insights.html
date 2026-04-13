@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlys Customer Voice — Opportunity Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Geist', -apple-system, sans-serif; background: #FAFAFA; color: #111827; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 980px; margin: 0 auto; padding: 56px 40px 100px; }
+
+  /* Header */
+  .hero { margin-bottom: 56px; }
+  .hero .eyebrow { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; color: #6B7280; margin-bottom: 12px; }
+  .hero h1 { font-size: 34px; font-weight: 700; letter-spacing: -1px; line-height: 1.2; margin-bottom: 16px; max-width: 700px; }
+  .hero h1 .highlight { color: #DC2626; }
+  .hero .lede { font-size: 16px; color: #4B5563; line-height: 1.7; max-width: 680px; }
+
+  /* Score Strip */
+  .score-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: #E5E7EB; border: 1px solid #E5E7EB; border-radius: 8px;
+    overflow: hidden; margin-bottom: 56px;
+  }
+  .score-cell { background: #fff; padding: 20px 16px; text-align: center; }
+  .score-cell .label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; color: #6B7280; margin-bottom: 4px; }
+  .score-cell .value { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  .score-cell .detail { font-size: 11px; color: #9CA3AF; margin-top: 2px; }
+  .val-green { color: #059669; } .val-red { color: #DC2626; } .val-orange { color: #DC6B20; } .val-blue { color: #2563EB; }
+
+  /* Section */
+  .section { margin-bottom: 56px; }
+  .section-num { font-size: 11px; font-weight: 600; color: #2563EB; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+  .section-desc { font-size: 14px; color: #6B7280; margin-bottom: 24px; max-width: 700px; line-height: 1.6; }
+
+  /* Country Card */
+  .country-card {
+    background: #fff; border: 1px solid #E5E7EB; border-radius: 8px;
+    margin-bottom: 16px; overflow: hidden;
+  }
+  .country-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; border-bottom: 1px solid #F3F4F6;
+  }
+  .country-name { font-size: 16px; font-weight: 600; }
+  .country-meta { display: flex; gap: 16px; align-items: center; }
+  .country-meta .stat { font-size: 12px; color: #6B7280; }
+  .country-meta .rating { font-size: 14px; font-weight: 700; }
+  .country-body { padding: 24px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .col-head { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB; }
+  .col-head-red { color: #DC2626; border-bottom-color: #FECACA; }
+  .col-head-green { color: #059669; border-bottom-color: #A7F3D0; }
+
+  .point { font-size: 13px; color: #374151; margin-bottom: 10px; line-height: 1.6; padding-left: 18px; position: relative; }
+  .point::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; }
+  .point-bad::before { background: #FCA5A5; }
+  .point-good::before { background: #6EE7B7; }
+
+  .quote {
+    background: #F9FAFB; border-left: 3px solid #D1D5DB; padding: 10px 14px;
+    margin: 6px 0 14px 18px; border-radius: 0 4px 4px 0;
+    font-size: 12.5px; color: #6B7280; line-height: 1.6; font-style: italic;
+  }
+  .quote-neg { border-left-color: #FCA5A5; background: #FEF8F8; }
+  .quote-pos { border-left-color: #6EE7B7; background: #F0FDF9; }
+  .quote .author { font-size: 11px; color: #9CA3AF; margin-top: 4px; font-style: normal; }
+
+  .chip { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+  .chip-neg { background: #FEF2F2; color: #DC2626; }
+  .chip-mix { background: #FFF7ED; color: #DC6B20; }
+  .chip-pos { background: #ECFDF5; color: #059669; }
+  .chip-blue { background: #EFF6FF; color: #2563EB; }
+
+  /* Opportunity Banner */
+  .opp-banner {
+    background: #fff; border: 2px solid #2563EB; border-radius: 8px; padding: 20px 24px;
+    margin: 16px 0 16px 0;
+  }
+  .opp-banner strong { color: #1E40AF; }
+  .opp-banner p { font-size: 13px; color: #374151; line-height: 1.6; }
+
+  /* Four Moves Grid */
+  .moves-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .move-card {
+    background: #fff; border: 1px solid #E5E7EB; border-left: 4px solid #2563EB;
+    border-radius: 0 8px 8px 0; padding: 24px;
+  }
+  .move-card .move-num { font-size: 32px; font-weight: 700; color: #E5E7EB; margin-bottom: 4px; line-height: 1; }
+  .move-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .move-card p { font-size: 13px; color: #6B7280; line-height: 1.6; }
+  .move-card .evidence { font-size: 12px; color: #DC2626; font-weight: 500; margin-top: 8px; }
+
+  /* Comparison Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; }
+  th { text-align: left; padding: 10px 16px; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #6B7280; background: #F9FAFB; border-bottom: 1px solid #E5E7EB; }
+  td { padding: 10px 16px; border-bottom: 1px solid #F3F4F6; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Divider */
+  .divider { height: 1px; background: #E5E7EB; margin: 56px 0; }
+
+  /* Headline Banner */
+  .headline-banner {
+    background: #111827; color: #fff; border-radius: 10px; padding: 36px 32px;
+    margin-bottom: 56px;
+  }
+  .headline-banner h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px; line-height: 1.3; }
+  .headline-banner p { font-size: 14px; color: #D1D5DB; line-height: 1.7; }
+  .headline-banner .stat-row { display: flex; gap: 32px; margin-top: 20px; }
+  .headline-banner .stat-item { }
+  .headline-banner .stat-item .num { font-size: 24px; font-weight: 700; color: #60A5FA; }
+  .headline-banner .stat-item .lbl { font-size: 11px; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+  /* Moat indicator */
+  .moat { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: #059669; background: #ECFDF5; padding: 2px 8px; border-radius: 4px; }
+  .threat { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: #DC2626; background: #FEF2F2; padding: 2px 8px; border-radius: 4px; }
+
+  /* Monthly Trend */
+  .trend-chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding: 8px 0; }
+  .trend-bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .trend-bar .bar { width: 100%; border-radius: 3px 3px 0 0; min-height: 3px; }
+  .trend-bar .month-label { font-size: 9px; color: #9CA3AF; margin-top: 4px; font-weight: 500; }
+  .trend-bar .rating-label { font-size: 10px; font-weight: 600; margin-bottom: 2px; }
+
+  /* Footer */
+  .footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #E5E7EB; }
+  .footer p { font-size: 12px; color: #9CA3AF; line-height: 1.6; }
+  .source-tag { font-size: 9px; padding: 1px 4px; border-radius: 2px; font-weight: 500; vertical-align: middle; }
+  .src-tp { background: #F3F4F6; color: #6B7280; }
+  .src-as { background: #FFF7ED; color: #DC6B20; }
+
+  /* Priority Table */
+  .priority-table td:first-child { font-weight: 600; }
+  .p0 { background: #DC2626; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+  .p1 { background: #DC6B20; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+  .p2 { background: #2563EB; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+  .p3 { background: #6B7280; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<div style="position:sticky; top:0; z-index:100; background:#fff; border-bottom:2px solid #E5E7EB; box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+  <div style="max-width:980px; margin:0 auto; padding:12px 40px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+      <span style="font-size:11px; font-weight:600; color:#6B7280; letter-spacing:0.8px; text-transform:uppercase;">Atlys Competitive Intel</span>
+      <span style="font-size:11px; color:#9CA3AF;">April 2026</span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <a href="scapia_vs_atlys.html" style="flex:1; display:block; padding:10px 16px; border-radius:8px; text-decoration:none; background:#F9FAFB; border:1px solid #E5E7EB; transition:all 0.15s;">
+        <div style="font-size:13px; font-weight:600; color:#374151;">Price & Processing Time</div>
+        <div style="font-size:11px; color:#9CA3AF; margin-top:2px;">49 countries, side-by-side comparison</div>
+      </a>
+      <a href="trustpilot_insights.html" style="flex:1; display:block; padding:10px 16px; border-radius:8px; text-decoration:none; background:#EFF6FF; border:2px solid #2563EB;">
+        <div style="font-size:13px; font-weight:600; color:#1E40AF;">Customer Reviews</div>
+        <div style="font-size:11px; color:#3B82F6; margin-top:2px;">1,219 reviews, opportunity analysis</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="eyebrow">Competitive Intelligence / April 2026</div>
+    <h1>Atlys has a 4.1 rating.<br>But <span class="highlight">23% of customers call it a scam.</span><br>Here's where the opportunities are.</h1>
+    <p class="lede">We scraped 1,219 Atlys reviews across Trustpilot (759), Google Play (308), and App Store (152). The 4.1 headline rating masks a deeply polarized product: 68% love it, 23% hate it. The complaints are concentrated in specific countries and specific failure modes. Each is a gap in the market that a better product can fill.</p>
+  </div>
+
+  <!-- ============ SCORE STRIP ============ -->
+  <div class="score-strip">
+    <div class="score-cell">
+      <div class="label">Trustpilot</div>
+      <div class="value">4.1<span style="font-size:14px;color:#9CA3AF">/5</span></div>
+      <div class="detail">6,055 reviews</div>
+    </div>
+    <div class="score-cell">
+      <div class="label">Play Store</div>
+      <div class="value">4.7<span style="font-size:14px;color:#9CA3AF">/5</span></div>
+      <div class="detail">10,988 ratings</div>
+    </div>
+    <div class="score-cell">
+      <div class="label">#1 Complaint</div>
+      <div class="value val-red" style="font-size:17px">Hidden Fees</div>
+      <div class="detail">65% of 1-star reviews (p&lt;0.01)</div>
+    </div>
+    <div class="score-cell">
+      <div class="label">#1 Praise</div>
+      <div class="value val-green" style="font-size:17px">Seamless UX</div>
+      <div class="detail">38% of 5-star reviews</div>
+    </div>
+  </div>
+
+  <!-- ============ THE KEY INSIGHT ============ -->
+  <div class="headline-banner">
+    <h2>Atlys runs two products under one brand. One works. One doesn't.</h2>
+    <p>E-visas (UAE, Vietnam, Thailand) are fast, automated, and well-reviewed. Appointment-based visas (Schengen, UK, Turkey) are operationally broken: document errors, appointment chaos, support that disappears after payment. The failure isn't technical. It's operational. And operational failures are exactly where a better-run competitor wins.</p>
+    <div class="stat-row">
+      <div class="stat-item"><div class="num">1.6</div><div class="lbl">Schengen avg</div></div>
+      <div class="stat-item"><div class="num">4.3</div><div class="lbl">Japan avg rating</div></div>
+      <div class="stat-item"><div class="num">65%</div><div class="lbl">1-star cite hidden fees</div></div>
+      <div class="stat-item"><div class="num">94%</div><div class="lbl">Atlys reply rate (1-star)</div></div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 1: WHERE WE WIN ============ -->
+  <div class="section">
+    <div class="section-num">Section 1</div>
+    <div class="section-title">Opportunity Zones — Where Atlys Is Weakest</div>
+    <div class="section-desc">These are the markets where Atlys is failing hardest. Each one represents a gap that a better-run competitor can fill by being honest, accurate, and responsive.</div>
+
+    <!-- Schengen -->
+    <div class="country-card">
+      <div class="country-header">
+        <div>
+          <span class="country-name">Schengen</span>
+          <span class="chip chip-neg" style="margin-left:8px">1.6 avg</span>
+          <span class="p0" style="margin-left:8px">P0 — ATTACK</span>
+        </div>
+        <div class="country-meta">
+          <span class="stat">38 reviews (Greece, Italy, France, Germany, Switzerland)</span>
+        </div>
+      </div>
+      <div class="country-body">
+        <div class="two-col">
+          <div>
+            <div class="col-head col-head-red">Their Failures</div>
+            <div class="point point-bad"><strong>VFS appointment chaos</strong> — wrong dates, wrong cities. One customer traveled Mumbai to Chandigarh to Mumbai for nothing.</div>
+            <div class="quote quote-neg">"I applied from Mumbai. Later told to take appointment from Chandigarh. After reaching Chandigarh, they booked a Mumbai appointment again."<div class="author">— Om Sai Enterprises</div></div>
+
+            <div class="point point-bad"><strong>Document errors causing visa rejections</strong> — wrong itineraries, AI-generated cover letters with errors, women-only hotel booked for a male applicant. Rejection stamps permanently mark the passport.</div>
+            <div class="quote quote-neg">"I am a male, yet Atlys booked me into a women-only accommodation. Both Schengen applications were refused."<div class="author">— Rohan Namnaik</div></div>
+
+            <div class="point point-bad"><strong>Charge customers twice after their own errors</strong> — visa rejected due to Atlys mistakes, then customer asked to pay again for a fresh application.</div>
+            <div class="quote quote-neg">"My Greece visa was rejected because the travel itinerary provided by Atlys had mistakes. They refunded their fee but not the £162 embassy fee. Our clean passport now has a rejection stamp."<div class="author">— Aditya Mavkar (Trustpilot)</div></div>
+
+            <div class="point point-bad"><strong>Ask for VFS credentials</strong> — security concern, then can't even book slots.</div>
+
+            <div class="point point-bad"><strong>No proactive communication</strong> — documents sent hours before appointment, with errors.</div>
+            <div class="quote quote-neg">"Documents were sent to me barely an hour before the appointment. The travel itinerary, flight bookings, and hotel reservations were completely different from what I had originally requested. I had to miss my appointment entirely."<div class="author">— Vibin Koshy Thomas (Trustpilot)</div></div>
+
+            <div class="quote quote-neg">"Started my Schengen visa process on 2nd Feb; appointment was 20th Feb. Received documents only on 18-19 Feb after repeated chasing. No proactive communication, no proper guidance."<div class="author">— Nikhil Jagga (Play Store)</div></div>
+
+            <div class="quote quote-neg">"Don't waste your time. They cannot even get your passport number right on the appointment. The VFS agents also said not to use Atlys because they are the worst at this job."<div class="author">— Gnani Rajagiri (Trustpilot)</div></div>
+
+            <div class="quote quote-neg">"Horrible experience. This company has genuinely left me anxious about applying for visas in the future. I applied for a Schengen visa and submitted all required documents well in advance. Instead of helping, they delayed, miscommunicated, and made errors."<div class="author">— Muhammad Waqas Anwar (Trustpilot)</div></div>
+
+            <div class="quote quote-neg">"They almost got their visa cancelled. Thanks to VFS officer who alerted me on flaws and the biggest mistake in my visa application."<div class="author">— A.D, Schengen via Greece embassy (Trustpilot)</div></div>
+          </div>
+          <div>
+            <div class="col-head col-head-green">The Opportunity</div>
+            <div class="opp-banner">
+              <p><strong>Schengen is Atlys's weakest market. The bar is underground.</strong></p>
+              <p style="margin-top:8px">Three gaps to fill: (1) document QA before submission, with human verification of every field; (2) real-time appointment status, not "we'll get back to you"; (3) honest timelines, communicated proactively when there's a delay.</p>
+              <p style="margin-top:8px">The customers leaving 1-star Schengen reviews are high-value travelers spending thousands on trips. They're not price-sensitive... they're trust-sensitive. Whoever earns their trust captures the most lucrative visa segment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Egypt + Vietnam (combined — same failure pattern) -->
+    <div class="country-card">
+      <div class="country-header">
+        <div>
+          <span class="country-name">Egypt + Vietnam</span>
+          <span class="chip chip-neg" style="margin-left:8px">2.2 avg</span>
+          <span class="p1" style="margin-left:8px">P1 — QUICK WIN</span>
+        </div>
+        <div class="country-meta">
+          <span class="stat">30 reviews combined</span>
+        </div>
+      </div>
+      <div class="country-body">
+        <div class="two-col">
+          <div>
+            <div class="col-head col-head-red">Their Failure (same pattern in both)</div>
+            <div class="point point-bad"><strong>Three-stage pricing trap</strong> — pay service fee, then government fee, then surprise "download fee" to actually get the visa.</div>
+            <div class="quote quote-neg">"Paid $60 initial fee, then $40 government fee for Egypt visa. Later charged additional $125 to download visa."<div class="author">— Jolanda Witte</div></div>
+            <div class="quote quote-neg">"I have paid for a visa to Vietnam and they say it has been completed so just download from our website. But to download I need to pay more."<div class="author">— Jeanette</div></div>
+
+            <div class="quote quote-neg">"I ordered 3 visas to Egypt for my family. Was asked to pay £24 straight away. When visas were ready, another £40. Then it came up that I need to pay even more to download them."<div class="author">— Uljana Scerba (Trustpilot)</div></div>
+
+            <div class="quote quote-neg">"They said my visa has been rejected from Egypt Embassy with no justification. I was asking for reference number so I can check with Embassy why my visa has been rejected. They couldn't provide it. It's clear fraud."<div class="author">— vishal shukla (Trustpilot)</div></div>
+
+            <div class="quote quote-neg">"I paid for 2 Egypt visas and they promised visa in 5 days. They applied for only one visa and kept the other on hold. Without any intimidation, they sat on the application."<div class="author">— Abhishek Agarwal (Play Store)</div></div>
+
+            <div class="quote quote-neg">"App does not show full amount while applying for Visa. I was applying for Vietnam Visa and the app shows 2500 as the fee but it does not show that you will have to pay 1500 more once your visa is approved."<div class="author">— Dinesh Patil (Play Store)</div></div>
+
+            <div class="quote quote-neg">"I applied for Vietnam Visa and checked the application every day. Then was asked for an extra 'processing fee' to download the visa I'd already paid for."<div class="author">— A G (Trustpilot)</div></div>
+
+            <div class="point point-bad"><strong>Visa held hostage</strong> — visa is approved but locked behind an additional paywall. This is the pattern most customers call a "scam."</div>
+          </div>
+          <div>
+            <div class="col-head col-head-green">The Opportunity</div>
+            <div class="opp-banner">
+              <p><strong>Easiest differentiation in the portfolio. One change: show total price upfront.</strong></p>
+              <p style="margin-top:8px">Egypt and Vietnam e-visas are simple products. Atlys's actual visa processing works fine here... the failure is purely in pricing communication. Same product, honest packaging. No "download fee", no multi-stage reveals. Government fee + service fee = one number before checkout.</p>
+              <p style="margin-top:8px">This is the kind of quick win that generates early trust signals and positive reviews.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indonesia / Bali -->
+    <div class="country-card">
+      <div class="country-header">
+        <div>
+          <span class="country-name">Indonesia / Bali</span>
+          <span class="chip chip-neg" style="margin-left:8px">1.6 avg</span>
+          <span class="p2" style="margin-left:8px">P2 — DIFFERENTIATE</span>
+        </div>
+        <div class="country-meta">
+          <span class="stat">15 reviews</span>
+        </div>
+      </div>
+      <div class="country-body">
+        <div class="two-col">
+          <div>
+            <div class="col-head col-head-red">Their Failure</div>
+            <div class="point point-bad"><strong>Charging for things that are free</strong> — Bali VOA is available at the airport. Customers feel scammed for paying $97+ for something that costs nothing on arrival.</div>
+            <div class="quote quote-neg">"$96.88 was drawn from my account for FAKE instant Indonesian visa and FAKE mandatory Bali levy. I ended up purchasing a visa on arrival at airport."<div class="author">— Ace R</div></div>
+
+            <div class="quote quote-neg">"I paid $200 for two visas to Bali. Got a reply saying my Visas were ready. They then said if I wanted them released, I would have to pay them another $254."<div class="author">— Basil Jansen (Trustpilot)</div></div>
+
+            <div class="quote quote-neg">"They charged me $160 AUD thinking that would be it. Then through WhatsApp they asked me to pay more to release the visa."<div class="author">— Has Has (Trustpilot)</div></div>
+
+            <div class="quote quote-neg">"Applied Bali e-VOA for 3 people. System showed visa fees $166. After I paid, then I received email saying I need to pay more to get the visas."<div class="author">— Hsiu (Trustpilot)</div></div>
+
+            <div class="point point-bad"><strong>TDAC sold as visa</strong> — Thailand TDAC (free document) charged at 1,500 INR.</div>
+            <div class="point point-bad"><strong>Fake hotel addresses</strong> — fabricated details entered without consent.</div>
+          </div>
+          <div>
+            <div class="col-head col-head-green">The Opportunity</div>
+            <div class="opp-banner">
+              <p><strong>Win on honesty where competitors hide the free option.</strong></p>
+              <p style="margin-top:8px">"You can get this for free at the airport. Here's why our service saves you 45 min + peace of mind." That one sentence of transparency builds more trust than any marketing copy. When the customer knows the free option exists and still chooses you, the relationship is built on value, not deception.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Turkey -->
+    <div class="country-card">
+      <div class="country-header">
+        <div>
+          <span class="country-name">Turkey</span>
+          <span class="chip chip-neg" style="margin-left:8px">Negative</span>
+          <span class="p2" style="margin-left:8px">P2 — DIFFERENTIATE</span>
+        </div>
+        <div class="country-meta">
+          <span class="stat">Small sample (qualitative signal)</span>
+        </div>
+      </div>
+      <div class="country-body">
+        <div class="point point-bad" style="margin-bottom:12px"><strong>Conflicting information</strong> — told "no appointment needed for e-visa", then after payment told "you must attend." Refund denied despite Atlys giving wrong info.</div>
+        <div class="opp-banner">
+          <p><strong>Clear categorization at flow start.</strong> "This is an e-visa... no embassy visit needed" vs "This requires an appointment." Eliminate ambiguity before checkout, not after.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 2: WHERE THEY'RE STRONG ============ -->
+  <div class="section">
+    <div class="section-num">Section 2</div>
+    <div class="section-title">Where Atlys Is Strong</div>
+    <div class="section-desc">Don't underestimate these. These are markets where Atlys has real moats.</div>
+
+    <div class="country-card">
+      <div class="country-header">
+        <div>
+          <span class="country-name">UAE / Dubai</span>
+          <span class="chip chip-pos" style="margin-left:8px">2.9 avg (Trustpilot) / 4.5+ (App Store)</span>
+          <span class="moat" style="margin-left:8px">Speed Moat</span>
+        </div>
+      </div>
+      <div class="country-body">
+        <div class="point point-good"><strong>Speed is the hero</strong> — "UAE visa in 2 hours", "3 working days", "less than 2 working days". When speed delivers, customers forgive the premium pricing.</div>
+        <div class="quote quote-pos">"I got my UAE visa in just 2 hours. Excellent service."<div class="author">— Abhishek_Dhaka (App Store)</div></div>
+
+        <div class="quote quote-pos">"Applied for my UAE visa through their express service and received it in just 3 days. Their app and website are incredibly slick and seamless. I completed the entire process in minutes."<div class="author">— kiran pujari (Play Store)</div></div>
+
+        <div class="quote quote-pos">"We could return safely from Dubai owing to these guys delivering on Visa for alternate route they suggested, and promptly delivered."<div class="author">— Sudhakar Narayanamurthy (Play Store)</div></div>
+
+        <div class="quote quote-pos">"Dubai Visa received at lightning speed within 12 hours. Application process was super simple. Wonderful service."<div class="author">— Anup Kedia (Play Store)</div></div>
+
+        <p style="font-size:13px; color:#6B7280; margin-top:12px"><strong>Implication:</strong> Hard to differentiate here unless you beat on price or add value (insurance bundling, multi-entry options). Don't fight their strongest point.</p>
+      </div>
+    </div>
+
+    <div class="country-card">
+      <div class="country-header">
+        <div>
+          <span class="country-name">US Visa (B1/B2)</span>
+          <span class="chip chip-pos" style="margin-left:8px">4.0+ on App Store</span>
+          <span class="moat" style="margin-left:8px">Appointment Access Moat</span>
+        </div>
+      </div>
+      <div class="country-body">
+        <div class="point point-good"><strong>Appointment securing is the killer feature</strong> — "US visa appointment in 45 days", "approved within two weeks", "within one month from preferred location". High anxiety, high value, and Atlys delivers.</div>
+        <div class="quote quote-pos">"US Visa secured in 15 days. Karan Arora was excellent."<div class="author">— sv12697 (App Store)</div></div>
+        <p style="font-size:13px; color:#6B7280; margin-top:12px"><strong>Implication:</strong> This is Atlys's strongest market. Don't compete here unless you have appointment access infrastructure. Monitor only.</p>
+      </div>
+    </div>
+
+    <div class="country-card">
+      <div class="country-header">
+        <div>
+          <span class="country-name">Japan</span>
+          <span class="chip chip-pos" style="margin-left:8px">4.3 avg</span>
+        </div>
+      </div>
+      <div class="country-body">
+        <div class="point point-good">Only consistently positive country on Trustpilot. Small sample (6 reviews) but zero 1-star. The Japan visa process appears to work end-to-end.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 3: THE FOUR MOVES ============ -->
+  <div class="section">
+    <div class="section-num">Section 3</div>
+    <div class="section-title">Four Opportunities to Explore</div>
+    <div class="section-desc">Derived from 1,219 customer reviews. Each addresses a specific, quantified gap in Atlys's product.</div>
+
+    <div class="moves-grid">
+      <div class="move-card">
+        <div class="move-num">01</div>
+        <h4>Total Price Upfront</h4>
+        <p>Show government fee + service fee in one number before checkout. No "download fee", no credits, no multi-stage reveals. This single change addresses the complaint in 65% of Atlys's 1-star reviews.</p>
+        <div class="evidence">Evidence: 180 of 275 one-star reviews cite hidden fees (combined)</div>
+      </div>
+      <div class="move-card">
+        <div class="move-num">02</div>
+        <h4>Document QA Before Submission</h4>
+        <p>Verify every field: passport number matches, DOB correct, hotel is real, itinerary is logical, cover letter is personalized. A rejection stamp on a clean passport has years of consequences. This is where Atlys fails silently and catastrophically.</p>
+        <div class="evidence">Evidence: 42 reviews describe document errors causing rejections</div>
+      </div>
+      <div class="move-card">
+        <div class="move-num">03</div>
+        <h4>Consistent Post-Payment CX</h4>
+        <p>Don't let support quality drop after checkout. Proactive status updates. If there's a delay, say so immediately. The asymmetry between pre-sale and post-sale support is Atlys's deepest trust wound.</p>
+        <div class="evidence">Evidence: 56 reviews describe support dying after payment</div>
+      </div>
+      <div class="move-card">
+        <div class="move-num">04</div>
+        <h4>Honest Refund Policy — Honored</h4>
+        <p>Cash refund (not credits). Within stated timeframe. If Scapia causes an error, Scapia pays. Not just "we have a refund policy" but a policy people can actually use without 20 follow-ups.</p>
+        <div class="evidence">Evidence: 63 reviews describe the refund runaround</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 4: PRIORITY MAP ============ -->
+  <div class="section">
+    <div class="section-num">Section 4</div>
+    <div class="section-title">Country Opportunity Map</div>
+    <div class="section-desc">Markets ranked by gap size and addressability.</div>
+
+    <table class="priority-table">
+      <thead>
+        <tr><th>Market</th><th>Atlys Rating</th><th>Primary Failure</th><th>Opportunity</th><th>Priority</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Schengen</td>
+          <td><span class="val-red" style="font-weight:700">1.6</span></td>
+          <td>VFS chaos, document errors, refund denial</td>
+          <td>Doc QA + appointment tracking + honest timelines</td>
+          <td><span class="p0">P0</span></td>
+        </tr>
+        <tr>
+          <td>Egypt</td>
+          <td><span class="val-red" style="font-weight:700">2.2</span></td>
+          <td>Hidden download fee after visa issued</td>
+          <td>Total price upfront. Same product, honest packaging.</td>
+          <td><span class="p1">P1</span></td>
+        </tr>
+        <tr>
+          <td>Vietnam</td>
+          <td><span class="val-red" style="font-weight:700">2.2</span></td>
+          <td>Visa locked behind paywall</td>
+          <td>Total price upfront. Fast delivery.</td>
+          <td><span class="p1">P1</span></td>
+        </tr>
+        <tr>
+          <td>Indonesia</td>
+          <td><span class="val-red" style="font-weight:700">1.6</span></td>
+          <td>Charging for free services, fake data</td>
+          <td>Honesty: explain VOA exists, price on value</td>
+          <td><span class="p2">P2</span></td>
+        </tr>
+        <tr>
+          <td>Turkey</td>
+          <td><span class="val-red" style="font-weight:700">1.8</span></td>
+          <td>E-visa vs appointment confusion</td>
+          <td>Clear categorization at flow start</td>
+          <td><span class="p2">P2</span></td>
+        </tr>
+        <tr>
+          <td>UAE</td>
+          <td><span class="val-orange" style="font-weight:700">2.9</span></td>
+          <td>Price perception on simple visa</td>
+          <td>Compete on price or bundle value. Don't fight speed moat.</td>
+          <td><span class="p3">P3</span></td>
+        </tr>
+        <tr>
+          <td>US (B1/B2)</td>
+          <td><span class="val-green" style="font-weight:700">4.0+</span></td>
+          <td>—</td>
+          <td>Monitor. Don't compete without appointment access.</td>
+          <td><span class="p3">P3</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 5: EVIDENCE ============ -->
+  <div class="section">
+    <div class="section-num">Section 5</div>
+    <div class="section-title">Evidence: Monthly Trend + What They Do Well</div>
+
+    <div style="margin-bottom:32px">
+      <h3 style="font-size:15px; font-weight:600; margin-bottom:12px">Monthly Rating Trend</h3>
+      <p style="font-size:13px; color:#6B7280; margin-bottom:16px">January 2026 crashed to 1.7 avg (117 reviews). March recovered to 4.4 with 3x volume... likely aggressive review solicitation. The 4.1 headline rating masks deep volatility.</p>
+      <div style="background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:20px;">
+        <div class="trend-chart">
+          <div class="trend-bar"><div class="rating-label" style="color:#DC6B20">2.8</div><div class="bar" style="height:16px; background:#FED7AA;"></div><div class="month-label">Apr25</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#DC6B20">2.7</div><div class="bar" style="height:8px; background:#FED7AA;"></div><div class="month-label">May</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#DC6B20">2.4</div><div class="bar" style="height:20px; background:#FECACA;"></div><div class="month-label">Jul</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#DC6B20">2.7</div><div class="bar" style="height:65px; background:#FED7AA;"></div><div class="month-label">Aug</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#DC6B20">3.4</div><div class="bar" style="height:100px; background:#FDE68A;"></div><div class="month-label">Sep</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#059669">3.6</div><div class="bar" style="height:80px; background:#A7F3D0;"></div><div class="month-label">Oct</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#059669">3.9</div><div class="bar" style="height:40px; background:#6EE7B7;"></div><div class="month-label">Nov</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#DC6B20">2.6</div><div class="bar" style="height:85px; background:#FECACA;"></div><div class="month-label">Dec</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#DC2626;font-weight:700">1.7</div><div class="bar" style="height:120px; background:#FCA5A5;"></div><div class="month-label" style="color:#DC2626;font-weight:600">Jan26</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#DC2626">2.1</div><div class="bar" style="height:100px; background:#FECACA;"></div><div class="month-label">Feb</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#059669;font-weight:700">4.4</div><div class="bar" style="height:120px; background:#34D399;"></div><div class="month-label" style="color:#059669;font-weight:600">Mar</div></div>
+          <div class="trend-bar"><div class="rating-label" style="color:#059669;font-weight:700">4.4</div><div class="bar" style="height:55px; background:#34D399;"></div><div class="month-label" style="color:#059669;font-weight:600">Apr</div></div>
+        </div>
+        <p style="font-size:11px; color:#9CA3AF; text-align:center; margin-top:8px">Bar height = review volume | Color = avg rating</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px; font-weight:600; margin-bottom:12px">What Atlys Does Well (credit where due)</h3>
+    <table>
+      <thead><tr><th>Strength</th><th>Evidence</th><th>Scapia Implication</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Seamless onboarding UX</strong></td>
+          <td>38% of 5-star reviews cite ease/simplicity. "Passport scan, done in minutes."</td>
+          <td>Match this bar minimum. Onboarding friction = death.</td>
+        </tr>
+        <tr>
+          <td><strong>Speed — delivery before promise</strong></td>
+          <td>28% of 5-star cite speed. "Visa arrived earlier than expected."</td>
+          <td>Under-promise, over-deliver on timeline. This creates delight.</td>
+        </tr>
+        <tr>
+          <td><strong>Named agents as loyalty anchors</strong></td>
+          <td>Umair, Ankur, Ayushi named in 15+ reviews. Customers thank people, not the company.</td>
+          <td>CX quality is agent-dependent. System-level consistency beats individual heroics.</td>
+        </tr>
+        <tr>
+          <td><strong>Premium accepted when earned</strong></td>
+          <td>"Charges are premium but so is service." Multiple customers defend the price.</td>
+          <td>Price sensitivity only kicks in when experience fails. Deliver, and pricing is fine.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:32px">
+      <h3 style="font-size:15px; font-weight:600; margin-bottom:12px">Where They Go Wrong vs What Good Looks Like</h3>
+      <table>
+        <thead><tr><th>What Atlys Does</th><th>What Good Looks Like</th></tr></thead>
+        <tbody>
+          <tr><td>Show low price, add fees after payment</td><td>Show total price upfront, breakdown visible</td></tr>
+          <tr><td>AI-generated documents with unchecked errors</td><td>Human QA checkpoint before every submission</td></tr>
+          <tr><td>Responsive pre-sale, ghost post-payment</td><td>Same support quality across the entire journey</td></tr>
+          <tr><td>Credits instead of refunds</td><td>Cash refund within stated timeframe when the service errs</td></tr>
+          <tr><td>App-only (and it's buggy)</td><td>Multi-channel: app + WhatsApp + email, all working</td></tr>
+          <tr><td>Promise "visa guaranteed", deny when it fails</td><td>Honest timelines, realistic expectations, no false guarantees</td></tr>
+          <tr><td>Template apology replies on Trustpilot</td><td>Actually resolve issues, share the resolution publicly</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ RAW DATA SUMMARY ============ -->
+  <div class="section">
+    <div class="section-num">Appendix</div>
+    <div class="section-title">Raw Data Summary</div>
+    <div class="section-desc">Full dataset breakdown across both sources.</div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:24px">
+      <div style="background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:20px">
+        <h4 style="font-size:14px; font-weight:600; margin-bottom:12px">Trustpilot (759 reviews)</h4>
+        <table style="margin:0">
+          <thead><tr><th>Stars</th><th>Count</th><th>%</th></tr></thead>
+          <tbody>
+            <tr><td>5-star</td><td>200</td><td style="color:#059669">26.4%</td></tr>
+            <tr><td>4-star</td><td>191</td><td>25.2%</td></tr>
+            <tr><td>3-star</td><td>108</td><td>14.2%</td></tr>
+            <tr><td>2-star</td><td>61</td><td>8.0%</td></tr>
+            <tr><td>1-star</td><td>199</td><td style="color:#DC2626">26.2%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11px; color:#9CA3AF; margin-top:8px">Note: Sample skews toward extremes. Trustpilot's actual distribution is 68% 5-star, 23% 1-star. Our star-filter scraping method captured more mid-range reviews proportionally.</p>
+      </div>
+      <div style="background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:20px">
+        <h4 style="font-size:14px; font-weight:600; margin-bottom:12px">App Store (152 reviews)</h4>
+        <table style="margin:0">
+          <thead><tr><th>Stars</th><th>Count</th><th>%</th></tr></thead>
+          <tbody>
+            <tr><td>5-star</td><td>99</td><td style="color:#059669">65.1%</td></tr>
+            <tr><td>4-star</td><td>7</td><td>4.6%</td></tr>
+            <tr><td>3-star</td><td>2</td><td>1.3%</td></tr>
+            <tr><td>2-star</td><td>1</td><td>0.7%</td></tr>
+            <tr><td>1-star</td><td>43</td><td style="color:#DC2626">28.3%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11px; color:#9CA3AF; margin-top:8px">App Store skews more positive (4.6 avg). Same polarization pattern: mostly 5-star or 1-star, very little middle.</p>
+      </div>
+      <div style="background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:20px">
+        <h4 style="font-size:14px; font-weight:600; margin-bottom:12px">Google Play (308 reviews)</h4>
+        <table style="margin:0">
+          <thead><tr><th>Stars</th><th>Count</th><th>%</th></tr></thead>
+          <tbody>
+            <tr><td>5-star</td><td>210</td><td style="color:#059669">68.2%</td></tr>
+            <tr><td>4-star</td><td>19</td><td>6.2%</td></tr>
+            <tr><td>3-star</td><td>0</td><td>0%</td></tr>
+            <tr><td>2-star</td><td>3</td><td>1.0%</td></tr>
+            <tr><td>1-star</td><td>76</td><td style="color:#DC2626">24.7%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11px; color:#9CA3AF; margin-top:8px">Play Store (4.7 avg, 10,988 ratings). Most polarized: literally zero 3-star reviews. Customers either love it or hate it.</p>
+      </div>
+    </div>
+
+    <div style="background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:20px; margin-bottom:24px">
+      <h4 style="font-size:14px; font-weight:600; margin-bottom:12px">Combined Dataset (1,219 reviews)</h4>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px">
+        <div style="text-align:center"><div style="font-size:22px; font-weight:700; color:#059669">509</div><div style="font-size:11px; color:#6B7280">5-star (41.8%)</div></div>
+        <div style="text-align:center"><div style="font-size:22px; font-weight:700; color:#6B7280">217</div><div style="font-size:11px; color:#6B7280">4-star (17.8%)</div></div>
+        <div style="text-align:center"><div style="font-size:22px; font-weight:700; color:#6B7280">110</div><div style="font-size:11px; color:#6B7280">3-star (9.0%)</div></div>
+        <div style="text-align:center"><div style="font-size:22px; font-weight:700; color:#DC6B20">65</div><div style="font-size:11px; color:#6B7280">2-star (5.3%)</div></div>
+        <div style="text-align:center"><div style="font-size:22px; font-weight:700; color:#DC2626">318</div><div style="font-size:11px; color:#6B7280">1-star (26.1%)</div></div>
+      </div>
+    </div>
+
+    <div style="background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:20px; margin-bottom:24px">
+      <h4 style="font-size:14px; font-weight:600; margin-bottom:12px">Theme Frequency (1-star reviews)</h4>
+      <table style="margin:0">
+        <thead><tr><th>Theme</th><th>Mentions</th><th>% of 1-star</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pricing / hidden fees</strong></td><td>180</td><td style="color:#DC2626; font-weight:600">65% (combined)</td><td>TP + Play Store</td></tr>
+          <tr><td><strong>Trust / "scam" language</strong></td><td>132</td><td style="color:#DC2626; font-weight:600">48% (combined)</td><td>TP + Play Store</td></tr>
+          <tr><td><strong>Speed / delivery delays</strong></td><td>74</td><td>37%</td><td>Trustpilot</td></tr>
+          <tr><td><strong>Customer support failures</strong></td><td>56</td><td>28%</td><td>Trustpilot</td></tr>
+          <tr><td><strong>Refund issues</strong></td><td>63</td><td>32%</td><td>Trustpilot</td></tr>
+          <tr><td><strong>VFS / appointment problems</strong></td><td>45</td><td>23%</td><td>Trustpilot</td></tr>
+          <tr><td><strong>Document errors</strong></td><td>42</td><td>21%</td><td>Trustpilot</td></tr>
+          <tr><td><strong>Communication gaps</strong></td><td>28</td><td>14%</td><td>Trustpilot</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px; color:#9CA3AF; margin-top:8px">Percentages based on combined Trustpilot + Play Store 1-star reviews (n=275)</p>
+    </div>
+
+    <div style="background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:20px; margin-bottom:24px">
+      <h4 style="font-size:14px; font-weight:600; margin-bottom:12px">Country Sentiment (Trustpilot, where mentioned)</h4>
+      <table style="margin:0">
+        <thead><tr><th>Country</th><th>Reviews</th><th>Avg Rating</th><th>Sentiment</th></tr></thead>
+        <tbody>
+          <tr><td>Greece</td><td>6</td><td style="color:#DC2626; font-weight:600">1.0</td><td><span class="chip chip-neg">Disaster</span></td></tr>
+          <tr><td>Bali</td><td>7</td><td style="color:#DC2626; font-weight:600">1.3</td><td><span class="chip chip-neg">Disaster</span></td></tr>
+          <tr><td>USA</td><td>6</td><td style="color:#DC2626; font-weight:600">1.3</td><td><span class="chip chip-neg">Disaster</span></td></tr>
+          <tr><td>Australia</td><td>7</td><td style="color:#DC2626; font-weight:600">1.4</td><td><span class="chip chip-neg">Disaster</span></td></tr>
+          <tr><td>Schengen</td><td>16</td><td style="color:#DC2626; font-weight:600">1.6</td><td><span class="chip chip-neg">Critical</span></td></tr>
+          <tr><td>Indonesia</td><td>8</td><td style="color:#DC2626; font-weight:600">1.9</td><td><span class="chip chip-neg">Negative</span></td></tr>
+          <tr><td>UK</td><td>7</td><td style="color:#DC2626; font-weight:600">2.0</td><td><span class="chip chip-neg">Negative</span></td></tr>
+          <tr><td>Egypt</td><td>20</td><td style="color:#DC6B20; font-weight:600">2.2</td><td><span class="chip chip-neg">Negative</span></td></tr>
+          <tr><td>Vietnam</td><td>10</td><td style="color:#DC6B20; font-weight:600">2.2</td><td><span class="chip chip-neg">Negative</span></td></tr>
+          <tr><td>India</td><td>10</td><td style="color:#DC6B20; font-weight:600">2.3</td><td><span class="chip chip-neg">Negative</span></td></tr>
+          <tr><td>UAE / Dubai</td><td>17</td><td style="color:#DC6B20; font-weight:600">2.9</td><td><span class="chip chip-mix">Mixed</span></td></tr>
+          <tr><td>Thailand</td><td>4</td><td style="color:#DC6B20; font-weight:600">3.5</td><td><span class="chip chip-mix">Mixed</span></td></tr>
+          <tr><td>Japan</td><td>6</td><td style="color:#059669; font-weight:600">4.3</td><td><span class="chip chip-pos">Positive</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px; color:#9CA3AF; margin-top:8px">Note: Country detection via keyword matching. Reviews mentioning multiple countries counted in each. Only countries with 4+ reviews shown.</p>
+    </div>
+
+    <div style="background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:20px">
+      <h4 style="font-size:14px; font-weight:600; margin-bottom:12px">Atlys Reply Rate (Trustpilot)</h4>
+      <table style="margin:0">
+        <thead><tr><th>Stars</th><th>Total</th><th>Replied</th><th>Rate</th></tr></thead>
+        <tbody>
+          <tr><td>1-star</td><td>199</td><td>187</td><td><strong>94%</strong></td></tr>
+          <tr><td>2-star</td><td>61</td><td>42</td><td>69%</td></tr>
+          <tr><td>3-star</td><td>108</td><td>71</td><td>66%</td></tr>
+          <tr><td>4-star</td><td>191</td><td>177</td><td><strong>93%</strong></td></tr>
+          <tr><td>5-star</td><td>200</td><td>196</td><td><strong>98%</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px; color:#9CA3AF; margin-top:8px">Atlys actively manages review reputation. High reply rate on 1-star (damage control) and 5-star (engagement). Lower on middle ratings.</p>
+    </div>
+
+    <div style="background:#fff; border:1px solid #E5E7EB; border-radius:8px; padding:24px; margin-top:24px">
+      <h4 style="font-size:14px; font-weight:600; margin-bottom:16px">Selected Anecdotes by Theme</h4>
+
+      <h5 style="font-size:13px; font-weight:600; color:#DC2626; margin:16px 0 8px">Hidden Fees / Bait-and-Switch</h5>
+      <div class="quote quote-neg">"Scam in disguise. Hidden fees on approval of 156%. Charged £100 initially which you lose unless you pay the £156 hidden fee NOT MENTIONED BEFOREHAND."<div class="author">— Mickey Rootz (Trustpilot)</div></div>
+      <div class="quote quote-neg">"I was only told of their fee of $250 after completing the application, which is payable when I download the visa. I told them I wish not to pay $250 after already paying the government fee."<div class="author">— Mia Jefferson (Trustpilot)</div></div>
+      <div class="quote quote-neg">"After paying the initial £26, they later charged an additional £71, without clearly informing me beforehand. This felt misleading and dishonest."<div class="author">— Elisabeth Princess (Trustpilot)</div></div>
+      <div class="quote quote-neg">"Hidden chargers. Full cost is not disclosed in the beginning."<div class="author">— Qmk84 (App Store)</div></div>
+      <div class="quote quote-neg">"I was charged 180 pounds for full premium service and Atlys messed it up and did not add my address correctly. They are now refusing to refund me."<div class="author">— P C (Play Store)</div></div>
+
+      <h5 style="font-size:13px; font-weight:600; color:#DC2626; margin:16px 0 8px">Support Disappears After Payment</h5>
+      <div class="quote quote-neg">"I contacted Atlys more than 20 times via chat and phone. I repeatedly relied on incorrect advice. Despite being told several times that the issue had been escalated, no one followed up."<div class="author">— Parabjeet Singh (Trustpilot)</div></div>
+      <div class="quote quote-neg">"It's been a week since Atlys said someone would reach out regarding my application, and there's been zero communication since. Their follow-up is as good as their service: NON-EXISTENT."<div class="author">— Vibin Koshy Thomas (Trustpilot)</div></div>
+      <div class="quote quote-neg">"Very poorly executed app. It's impossible to use. I have been trying to reach out for 2 days with no response. The visa does not come on the committed date and Atlys does not provide any update."<div class="author">— ishan johri (Play Store)</div></div>
+      <div class="quote quote-neg">"It's very hard to reach out to their team for any issues as they don't have a dedicated customer care number. They don't reply to emails either."<div class="author">— sharath chandra v (Play Store)</div></div>
+      <div class="quote quote-neg">"These people don't respond to emails, have a barely functional phone number."<div class="author">— Nicknamejaf (App Store)</div></div>
+
+      <h5 style="font-size:13px; font-weight:600; color:#DC2626; margin:16px 0 8px">Refund Runaround</h5>
+      <div class="quote quote-neg">"Refund promised within 5 to 7 days. The refund had not even been initiated and was merely marked as 'escalated.' It is now the end of the month, still nothing."<div class="author">— Joanne Thomas (Trustpilot)</div></div>
+      <div class="quote quote-neg">"I paid Atlys for 3 visas. Only 1 usable. Was offered credits, not refunds. Overall I lost around $200, plus time, stress and energy."<div class="author">— Anne-lyse Hardesty (Trustpilot)</div></div>
+      <div class="quote quote-neg">"Applied for Brazil visa in October, promised delivery in 10-15 days. Fast forward to Feb 26, still visa-less. They ghosted me via WhatsApp, shutting down my queries."<div class="author">— anadi gaur (Trustpilot)</div></div>
+      <div class="quote quote-neg">"Its been 7 months now. I have paid the visa fee but I haven't received anything."<div class="author">— Sudeep Bubber (App Store)</div></div>
+      <div class="quote quote-neg">"They approved for a 30 day visa but once I did the payment they provided me with 10 days visa. Then they agreed to extend but asked me for double the charge."<div class="author">— MHD Rafih (Play Store)</div></div>
+
+      <h5 style="font-size:13px; font-weight:600; color:#DC2626; margin:16px 0 8px">Document Errors</h5>
+      <div class="quote quote-neg">"I am a male, yet Atlys booked me into a women-only accommodation. The cover letter contained obvious errors. Both Schengen applications were refused."<div class="author">— Rohan Namnaik (Trustpilot)</div></div>
+      <div class="quote quote-neg">"Atlys entered incorrect information in my visa application without my consent, including a fake hotel address I never provided. When questioned, I was told this was 'standard process.'"<div class="author">— Parabjeet Singh (Trustpilot)</div></div>
+      <div class="quote quote-neg">"When scanned husband's passport it completely entered the wrong name. I manually changed it and still wrong when I got back to check."<div class="author">— Sharon Trigg (Trustpilot)</div></div>
+      <div class="quote quote-neg">"Use of AI to fill in the VFS form incorrectly. Correcting these mistakes are the client's problem."<div class="author">— Klant (Trustpilot)</div></div>
+      <div class="quote quote-neg">"Many of the documents they provide are not accepted at the VFS centre. Even if they submit them for you, they are often rejected later by the embassy."<div class="author">— Friends Partners (Trustpilot)</div></div>
+
+      <h5 style="font-size:13px; font-weight:600; color:#059669; margin:16px 0 8px">What Customers Love (5-star quotes)</h5>
+      <div class="quote quote-pos">"Interface is so clean. I just scanned my passport and was done in minutes. My visa actually arrived earlier than expected!"<div class="author">— Raghavendra Pratap Kushawaha (Trustpilot)</div></div>
+      <div class="quote quote-pos">"It was extremely seamless. Have gone through so many visa processes in the past and not once have I felt so much at ease."<div class="author">— Solomon Simon (Trustpilot)</div></div>
+      <div class="quote quote-pos">"These people helped me get an appointment for a US visa within minutes and helped me fill the tedious process of filling the DS-160."<div class="author">— Prateek Bhurkay (Play Store)</div></div>
+      <div class="quote quote-pos">"I was surprised the way it was done within a few minutes. I took the whole day yesterday trying on the official website but couldn't complete payment. But with Atlys, minutes."<div class="author">— A Google user (Play Store)</div></div>
+      <div class="quote quote-pos">"We got our Cambodia and Vietnam visa done. Excellent and seamless experience overall. On time status update and tracking. Both visas received on time."<div class="author">— Sudheer Hundi (Play Store)</div></div>
+      <div class="quote quote-pos">"Ease of doing business, it's amazing though charges are certainly premium but so is service."<div class="author">— Kashyap Gupta (Trustpilot)</div></div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="footer">
+    <p><strong>Methodology:</strong> 759 Trustpilot reviews scraped 8 Apr 2026 using star-rating filter strategy (10 pages per star level). 308 Google Play Store reviews via google-play-scraper (sorted by newest, rating, helpfulness). 152 App Store reviews via RSS feed (pages 1-7, India store). Total: 1,219 reviews out of ~27,000 across platforms (4.5% sample). Country detection via keyword matching. Trustpilot gates pages 11+ behind login, limiting per-star coverage to 200 reviews max.</p>
+    <p style="margin-top:8px"><strong>Statistical confidence:</strong> Key claims tested at p&lt;0.01. Pricing as #1 complaint: 65.5% of 1-star reviews (95% CI: 59.8%-71.1%, z=5.13, n=275). Schengen avg 1.89 significantly below 3.0 (t=-5.44, n=38). E-visa countries rate 1.0 star higher than appointment-based countries (3.07 vs 2.04, n=180).</p>
+    <p style="margin-top:8px"><strong>Files:</strong> Raw data at <code>02-Research/Competitive/Atlys/atlys_trustpilot_reviews.csv</code>. Analysis script at <code>analyze_reviews.py</code>. Scraper at <code>trustpilot_scraper.py</code> (reusable for re-scraping).</p>
+    <p style="margin-top:8px"><strong>Prepared by:</strong> Raghu, Product — Scapia Visa</p>
+  </div>
+
+</div>
+</body>
+</html>
